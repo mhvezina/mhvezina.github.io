@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accueil — Mon site</title>
+    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+    <style>
+      header.hero { padding: 2rem 0; }
+      .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+      nav.container { display: flex; justify-content: space-between; align-items: center; }
+      nav ul { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <nav class="container">
+      <ul>
+        <li><strong>Mon site</strong></li>
+      </ul>
+      <ul>
+        <li><a href="/index.html">Accueil</a></li>
+        <li><a href="/about/">À propos</a></li>
+        <li><a href="/contributions/">Contributions</a></li>
+        <li><a href="/formations/">Mes formations</a></li>
+        <li><a href="/contact/">Me contacter</a></li>
+      </ul>
+    </nav>
+    
+<header class="hero container">
+  <div class="grid">
+    <div>
+      <h1>Bienvenue</h1>
+      <p>Site personnel hébergé sur GitHub Pages. Retrouvez mes infos, mes contributions et mes formations.</p>
+      <p>
+        <a role="button" href="/formations/">Voir mes formations</a>
+        <a role="button" class="secondary" href="/about/">À propos</a>
+      </p>
+    </div>
+    <div style="text-align:right">
+      <img src="/assets/img/photo.jpg" alt="Photo de profil" class="avatar">
+    </div>
+  </div>
+</header>
+<main class="container">
+  <article>
+    <h2>Dernières nouvelles</h2>
+    <p>Décrivez ici les dernières mises à jour, projets récents, annonces, etc.</p>
+  </article>
+</main>
+
+    <footer class="container">
+      <small>&copy; 2025 — Votre nom</small>
+    </footer>
+  </body>
+</html>

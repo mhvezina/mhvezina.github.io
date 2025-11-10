@@ -4,52 +4,130 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Accueil — Mon site</title>
-    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
     <style>
-      header.hero { padding: 2rem 0; }
-      .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
-      nav.container { display: flex; justify-content: space-between; align-items: center; }
-      nav ul { margin: 0; }
+      /* En-tete et avatar */
+      header.hero { padding: 1rem 0; }
+      .avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+
+body {
+  background-image: url("https://www.transparenttextures.com/patterns/triangular.png");
+  background-repeat: repeat;
+  background-size: 100px;
+  opacity: 0.98; /* garde la legere transparence globale sans affecter la lisibilite */
+}
+
+header.hero {
+  background: rgba(255, 255, 255, 0.65); /* voile clair pour garder le texte lisible */
+  padding: 1.25rem;
+  border-radius: 6px;
+}
+
+
+
+      /* Navigation : organisation en deux blocs (titre / liens) */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      /* On masque les puces et on force l'affichage en ligne */
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;        /* <--- supprime les puces */
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      /* Le premier ul contient le nom du site, on le rend visuellement distinct */
+      nav ul.site-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      /* Ajustements pour boutons/links */
+a[role="button"].secondary {
+  background: transparent;
+  border: none;           /* suppression de la bordure */
+  opacity: 0.75;          /* leger retrait visuel pour le distinguer */
+}
+a[role="button"].secondary:hover {
+  opacity: 1;
+}
+
+      /* Petite adaptation responsive : empilement si écran très étroit */
+      @media (max-width: 520px) {
+        nav { gap: 0.5rem; }
+        nav ul { width: 100%; justify-content: space-between; }
+        header .grid { display: block; }
+        header .grid > div { margin-bottom: 0.75rem; }
+      }
     </style>
   </head>
   <body>
-    <nav class="container">
-      <ul>
-        <li><strong>Mon site</strong></li>
+    <nav role="navigation" aria-label="Menu principal">
+      <ul class="site-title">
+        <li>Mon site</li>
       </ul>
       <ul>
-        <li><a href="/index.html">Accueil</a></li>
-        <li><a href="/about/">À propos</a></li>
-        <li><a href="/contributions/">Contributions</a></li>
-        <li><a href="/formations/">Mes formations</a></li>
-        <li><a href="/contact/">Me contacter</a></li>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="contributions/">Contributions</a></li>
+        <li><a href="formations/">Tutoriels et formations</a></li>
+        <li><a href="contact/">Me contacter</a></li>
       </ul>
     </nav>
-    
+
 <header class="hero container">
   <div class="grid">
     <div>
-      <h1>Bienvenue</h1>
-      <p>Site personnel hébergé sur GitHub Pages. Retrouvez ici mes infos, mes contributions et mes formations.</p>
+      <h1>Marie-Hélène Vézina</h1>
+      <p>Je suis bibliothécaire à la Direction des Bibliothèques de l'Université de Montréal où je travaille sur des projets de données, de ressources éducatives libres, de soutien à la bibliométrie et de développement liés à la communication savante et à la science ouverte.</p>
+
       <p>
-        <a role="button" href="/formations/">Voir mes formations</a>
-        <a role="button" class="secondary" href="/about/">À propos</a>
+        <a role="button" href="contributions/">Contributions</a>
       </p>
+
+
+      <p>
+        <a role="button" href="formations/">Tutoriels et formations</a>
+      </p>
+
+
     </div>
     <div style="text-align:right">
-      <img src="/assets/img/photo.jpg" alt="Photo de profil" class="avatar">
+      <img src="assets/img/photo.jpg" alt="Photo de profil" class="avatar">
     </div>
   </div>
 </header>
-<main class="container">
-  <article>
-    <h2>Dernières nouvelles</h2>
-   <!--  <p>Décrivez ici les dernières mises à jour, projets récents, annonces, etc.</p> -->
-  </article>
-</main>
 
-    <footer class="container">
-      <small><a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina</small>
-    </footer>
+    <main class="container">
+      <article>
+        <h2>Dernières nouvelles</h2>
+        <!-- <p>Décrivez ici les dernières mises à jour, projets récents, annonces, etc.</p> -->
+      </article>
+    </main>
+
+<footer class="container">
+  <small>
+    <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina
+  </small>
+  <small>
+    Le contenu de ce site est publié à titre personnel et n'engage que son auteure.
+  </small>
+</footer>
   </body>
 </html>
+
+
+

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tutoriels et formations — Marie-Helene Vezina</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+
+    <style>
+      header.hero { padding: 1rem 0; }
+      .avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      body {
+        background-image: url("../assets/img/background-pattern.png");
+        background-repeat: repeat;
+        background-size: 100px;
+        background-color: #ffffff;
+      }
+
+      header.hero {
+        background: rgba(255, 255, 255, 0.65);
+        padding: 1.25rem;
+        border-radius: 6px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-bottom: 0.6rem;
+      }
+
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      nav ul.site-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      a[role="button"].secondary {
+        background: transparent;
+        border: none;
+        opacity: 0.75;
+      }
+      a[role="button"].secondary:hover {
+        opacity: 1;
+      }
+
+      @media (max-width: 520px) {
+        nav ul { width: 100%; justify-content: space-between; }
+        header .grid { display: block; }
+        header .grid > div { margin-bottom: 0.75rem; }
+        .avatar { width: 110px; height: 110px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav role="navigation" aria-label="Menu principal">
+      <ul class="site-title">
+        <li>Mon site</li>
+      </ul>
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../contributions/">Contributions</a></li>
+        <li><a href="../formations/">Tutoriels et formations</a></li>
+        <li><a href="../contact/">Me contacter</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero container">
+      <div class="grid">
+        <div>
+          <h1>Tutoriels et formations</h1>
+          <p>
+            Ressources, guides et ateliers sur la communication savante,
+            les données de recherche, la bibliometrie, les ressources éducatives libres
+            et les outils pour les bibliothèques et la recherche.
+          </p>
+          <p>
+            <a role="button" class="secondary" href="../index.html">Retour a l'accueil</a>
+          </p>
+        </div>
+        <div style="text-align:right">
+          <img src="../assets/img/photo.jpg" alt="Photo de profil" class="avatar">
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <article>
+        <h2>Tutoriels et formations disponibles</h2>
+		<!--
+        <ul>
+          <li>Introduction a OpenAlex et exploration bibliometrique</li>
+          <li>Nettoyage et reconciliation de donnees avec OpenRefine</li>
+          <li>Creer et publier des ressources educatives libres (Pressbooks, licences ouvertes)</li>
+          <li>Initiation a BigQuery pour analyser les donnees de recherche a grande echelle</li>
+          <li>Visualisation de reseaux avec Gephi et exploration de graphes bibliometriques</li>
+        </ul>
+		-->
+      </article>
+
+      <article>
+        <h2>Ressources et tutoriels</h2>
+        <p>
+          D'autres contenus complémentaires (scripts, exemples ou demos) peuvent aussi se retrouver
+          dans la section <strong>Contributions</strong> lorsque des dépôts ou ressources techniques
+          y sont associés.
+        </p>
+        <p>
+          <a href="../contributions/" role="button">Voir les contributions</a>
+        </p>
+      </article>
+
+    </main>
+
+    <footer class="container">
+      <small>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Helene Vezina
+      </small>
+      <small>
+        Le contenu de ce site est publie a titre personnel et n'engage que son auteure.
+      </small>
+    </footer>
+  </body>
+</html>

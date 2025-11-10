@@ -3,41 +3,279 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Contributions — Mon site</title>
-    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+    <title>Contributions — Marie-Hélène Vézina</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
     <style>
-      header.hero { padding: 2rem 0; }
-      .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
-      nav.container { display: flex; justify-content: space-between; align-items: center; }
-      nav ul { margin: 0; }
+      /* En-tete et avatar */
+      header.hero { padding: 1rem 0; }
+      .avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      body {
+        background-image: url("../assets/img/background-pattern.png");
+        background-repeat: repeat;
+        background-size: 100px;
+        background-color: #ffffff;
+      }
+
+      header.hero {
+        background: rgba(255, 255, 255, 0.65);
+        padding: 1.25rem;
+        border-radius: 6px;
+      }
+
+      /* Navigation : organisation en deux blocs (titre / liens) */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-bottom: 0.6rem;
+      }
+
+      /* On masque les puces et on force l'affichage en ligne */
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      /* Le premier ul contient le nom du site, on le rend visuellement distinct */
+      nav ul.site-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      /* Ajustements pour boutons/links */
+      a[role="button"].secondary {
+        background: transparent;
+        border: none;
+        opacity: 0.75;
+      }
+      a[role="button"].secondary:hover {
+        opacity: 1;
+      }
+
+      /* Petite adaptation responsive : empilement si écran très étroit */
+      @media (max-width: 520px) {
+        nav { gap: 0.5rem; }
+        nav ul { width: 100%; justify-content: space-between; }
+        header .grid { display: block; }
+        header .grid > div { margin-bottom: 0.75rem; }
+        .avatar { width: 110px; height: 110px; }
+      }
+
+      /* Harmonisation du listing des contributions */
+      .contrib-list { margin: 0; padding: 0; list-style: none; }
+      .contrib-item { margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
+      .contrib-meta { font-size: 0.9rem; color: #444; margin-bottom: 0.25rem; }
+      .contrib-title { margin: 0 0 0.4rem 0; font-size: 1.05rem; }
+      .contrib-title a { text-decoration: none; color: inherit; }
+      .contrib-desc { margin: 0.35rem 0 0 0; color: #333; }
+      .contrib-links { margin-top: 0.4rem; font-size: 0.9rem; }
+      .contrib-links a { text-decoration: none; color: #0b63b6; }
     </style>
   </head>
   <body>
-    <nav class="container">
-      <ul>
-        <li><strong>Mon site</strong></li>
+    <nav role="navigation" aria-label="Menu principal">
+      <ul class="site-title">
+        <li>Mon site</li>
       </ul>
       <ul>
-        <li><a href="/index.html">Accueil</a></li>
-        <li><a href="/about/">À propos</a></li>
-        <li><a href="/contributions/">Contributions</a></li>
-        <li><a href="/formations/">Mes formations</a></li>
-        <li><a href="/contact/">Me contacter</a></li>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../contributions/">Contributions</a></li>
+        <li><a href="../formations/">Tutoriels et formations</a></li>
+        <li><a href="../contact/">Me contacter</a></li>
       </ul>
     </nav>
-    
-<main class="container">
-  <h1>Contributions (À venir)</h1> 
-<!--  <p>Liste simple de contributions variées (articles, conférences, participations, projets, etc.).</p>
-  <ul>
-    <li>Article: Titre de l'article, Revue, année, URL</li>
-    <li>Conférence: Titre de la communication, Événement, année, URL</li>
-    <li>Projet: Nom du projet, rôle, année, URL</li>
-  </ul> -->
-</main>
+
+    <header class="hero container">
+      <div class="grid">
+        <div>
+          <h1>Contributions</h1>
+          <p>Sélection d'outils, scripts, rapports et publications auxquels j'ai contribué. Les éléments ci-dessous renvoient aux dépôts ou aux ressources quand elles sont disponibles.</p>
+          <p>
+            <a role="button" href="../formations/">Voir les tutoriels et formations</a>
+            <a role="button" class="secondary" href="../index.html">Retour à l'accueil</a>
+          </p>
+        </div>
+        <div style="text-align:right">
+          <img src="../assets/img/photo.jpg" alt="Photo de profil" class="avatar">
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <article>
+        <h2>Sélection de contributions</h2>
+
+        <ul class="contrib-list">
+
+          <!-- Github projects (déjà listés en haut) -->
+          <li class="contrib-item">
+            <div class="contrib-meta">Projet logiciel — Script</div>
+            <h3 class="contrib-title">
+              <a href="https://github.com/mhvezina/OpenAlex_Works_to_table" target="_blank" rel="noopener">
+                OpenAlex Works JSON → CSV/TSV (multi-lignes)
+              </a>
+            </h3>
+            <p class="contrib-desc">Script Python permettant d'aplatir les fichiers JSON d'OpenAlex (works) en un format CSV/TSV multi-lignes, en préservant les listes et champs imbriqués pertinents pour les exports et analyses.</p>
+            <div class="contrib-links">
+              <a href="https://github.com/mhvezina/OpenAlex_Works_to_table" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>
+            </div>
+          </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">XSLT — Crosswalk</div>
+            <h3 class="contrib-title">
+              <a href="https://github.com/mhvezina/Papyrus-oairev4-crosswalk" target="_blank" rel="noopener">
+                Papyrus → OpenAIRE v4 (XSLT crosswalk)
+              </a>
+            </h3>
+            <p class="contrib-desc">Styles XSLT pour transformer le format de métadonnées interne de DSpace/Papyrus vers le profil OpenAIRE Guidelines v4, afin de standardiser les exports et faciliter l'interopérabilité.</p>
+            <div class="contrib-links">
+              <a href="https://github.com/mhvezina/Papyrus-oairev4-crosswalk" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>
+            </div>
+          </li>
+
+          <!-- Google Scholar items (ordre décroissant par année) -->
+          <li class="contrib-item">
+            <div class="contrib-meta">2024 — Présentation</div><!-- https://doi.org/1866/32899 -->
+            <h3 class="contrib-title">Soutien aux revues savantes par les Bibliothèques UdeM</h3>
+            <p class="contrib-desc">Présentation faite aux directions de revues de l'Université de Montréal le 22 mars 2024.</p>
+            <div class="contrib-links">
+              <a href="https://umontreal.scholaris.ca/bitstreams/73656009-ff31-4453-9491-eb27abb1483d/download" target="_blank" rel="noopener">Lien vers le MP4</a>
+            </div>
+          </li>
+		  
+		  
+		  
+          <li class="contrib-item">
+            <div class="contrib-meta">2023 — Jeux de données de recherche</div>
+            <h3 class="contrib-title">Métadonnées bibliographiques des thèses et mémoires du dépôt institutionnel de l'Université de Montréal [Canada]</h3>
+            <p class="contrib-desc">Document de cadrage présentant des critères utilisés pour prioriser les projets de numérisation et de conservation numérique.</p>
+            <div class="contrib-links">
+              <a href="https://doi.org/10.5683/SP3/SJJACL" target="_blank" rel="noopener">Accéder au jeu de données</a>
+            </div>
+          </li>
+		  
+		  
+		  
+		  
+		  
+<!--
+          <li class="contrib-item">
+            <div class="contrib-meta">2024 — Rapport / Note</div>
+            <h3 class="contrib-title">Critères de sélection et de priorisation des projets de numérisation </h3>
+            <p class="contrib-desc">Document de cadrage présentant des critères utilisés pour prioriser les projets de numérisation et de conservation numérique.</p>
+          </li>
+-->
+          <li class="contrib-item">
+            <div class="contrib-meta">2019 — Présentation</div><!-- https://doi.org/1866/32898 -->
+            <h3 class="contrib-title">En route vers OJS (Open Journal Systems): amorce d'un soutien aux revues savantes en libre accès</h3>
+            <p class="contrib-desc">Compte rendu des étapes et recommandations pour mettre en place un soutien institutionnel autour d'OJS pour la publication en libre accès.</p>
+
+            <div class="contrib-links">
+              <a href="https://umontreal.scholaris.ca/bitstreams/6d0df116-ddaa-4de8-97a9-787c19771d19/download" target="_blank" rel="noopener">Lien vers le PDF</a>
+            </div>
+
+          </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">2015 — Présentation</div><!-- https://doi.org/1866/16408 -->
+            <h3 class="contrib-title">Déposez dans Papyrus 1, 2, 3!</h3>
+            <p class="contrib-desc">Guide pas-à-pas destiné aux usagers pour déposer leurs documents dans le dépôt institutionnel Papyrus (processus, métadonnées et bonnes pratiques).</p>
+
+            <div class="contrib-links">
+              <a href="https://umontreal.scholaris.ca/bitstreams/5ee49331-1671-4c04-9fab-01cbffe89f65/download" target="_blank" rel="noopener">Lien vers le PDF</a>
+            </div>
+          </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">2006 — Article / Guide</div>
+            <h3 class="contrib-title">Les fils RSS en bibliothèques: pourquoi et comment?</h3>
+            <p class="contrib-desc">Formation donnée dans le cadre du Programme de formation continue de la Corporation des bibliothécaires professionnels du Québec</p>
+            <div class="contrib-links">
+              <a href="https://doi.org/1866/601" target="_blank" rel="noopener">Lien vers les fichiers de formation/a>
+            </div>
+
+          </li>
+
+
+          <li class="contrib-item">
+            <div class="contrib-meta">2006 — Contribution à un congrès</div>
+            <h3 class="contrib-title">Aspects techniques et organisationnels de la mise en place de Papyrus, le dépôt institutionnel numérique de l’Université de Montréal</h3>
+            <p class="contrib-desc">Présentation au congrès de l'Association canadienne-française pour l'avancement des sciences. Analyse des choix techniques et des impacts organisationnels liés à l'implantation de Papyrus à l'UdeM.</p>
+            <div class="contrib-links">
+              <a href="https://doi.org/1866/157" target="_blank" rel="noopener">Lien vers la présentation</a>
+            </div> 
+
+ </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">2005 — Présentation</div><!-- https://doi.org/1866/37 -->
+            <h3 class="contrib-title">Papyrus: le Dépôt institutionnel numérique de l'UdeM</h3>
+            <p class="contrib-desc">Présentation du projet Papyrus, objectifs, périmètre, et premières réalisations pour le dépôt institutionnel.</p>
+            <div class="contrib-links">
+              <a href="https://umontreal.scholaris.ca/bitstreams/cf9fb1cc-7d2a-4698-bf22-689eb0431fe1/download" target="_blank" rel="noopener">Lien vers la présentation</a>
+            </div> 
+
+          </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">2002 — Contribution à un congrès </div>
+            <h3 class="contrib-title">Institutional Repositories Pilot Project</h3>
+            <p class="contrib-desc">Présentation au Colloque "CARL : Research innovation and scholarship : the role of open access publishing" du projet pilote de mise en place d'un dépôt institutionnel et de sa gouvernance.</p>
+            <div class="contrib-links">
+              <a href="https://doi.org/1866/122" target="_blank" rel="noopener">Lien vers la présentation</a>
+            </div>
+
+          </li>
+
+          <li class="contrib-item">
+            <div class="contrib-meta">1999 — Article</div>
+            <h3 class="contrib-title">
+              <a href="https://depot.erudit.org/bitstream/001166dd/1/rapport.pdf" target="_blank" rel="noopener">
+                Le projet Érudit: un laboratoire québécois pour la publication et la diffusion électroniques des revues universitaires
+              </a>
+            </h3>
+            <p class="contrib-desc">Rapport décrivant le projet pilote Érudit et les premières expérimentations sur la publication et la diffusion électroniques des revues universitaires. (Repéré sur dépôt Érudit)</p>
+            <div class="contrib-links">
+              <a href="https://depot.erudit.org//id/001166dd" target="_blank" rel="noopener">Télécharger le rapport (PDF)</a>
+            </div>
+          </li>
+
+        
+
+          <li class="contrib-item">
+            <div class="contrib-meta">1999 — Article</div>
+            <h3 class="contrib-title">De l’imprimé vers l’électronique: réflexions et solutions techniques pour une édition savante en transition</h3>
+            <p class="contrib-desc">Article (Documentation et bibliothèques 45 (4), 161–172) traitant des enjeux techniques et éditoriaux de la transition de l'édition savante vers le format électronique.</p>
+            <div class="contrib-links">
+              <a href="https://doi.org/10.7202/1032719ar" target="_blank" rel="noopener">Lien vers le PDF</a>
+            </div>
+          </li>
+
+        </ul>
+
+      </article>
+    </main>
 
     <footer class="container">
-      <small><a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina</small>
+      <small>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina
+      </small>
+      <small>
+        Le contenu de ce site est publié à titre personnel et n'engage que son auteure.
+      </small>
     </footer>
   </body>
 </html>

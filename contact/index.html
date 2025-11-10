@@ -3,40 +3,169 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Me contacter — Mon site</title>
-    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css">
+    <title>Me contacter — Marie-Hélène Vézina</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+
     <style>
-      header.hero { padding: 2rem 0; }
-      .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
-      nav.container { display: flex; justify-content: space-between; align-items: center; }
-      nav ul { margin: 0; }
+      /* Header et avatar */
+      header.hero { padding: 1rem 0; }
+      .avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      /* Arrière-plan */
+      body {
+        background-image: url("../assets/img/background-pattern.png");
+        background-repeat: repeat;
+        background-size: 100px;
+        background-color: #ffffff;
+      }
+
+      header.hero {
+        background: rgba(255, 255, 255, 0.65);
+        padding: 1.25rem;
+        border-radius: 6px;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-bottom: 0.6rem;
+      }
+
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      nav ul.site-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      a[role="button"].secondary {
+        background: transparent;
+        border: none;
+        opacity: 0.75;
+      }
+      a[role="button"].secondary:hover {
+        opacity: 1;
+      }
+
+      /* Responsive */
+      @media (max-width: 520px) {
+        nav ul { width: 100%; justify-content: space-between; }
+        header .grid { display: block; }
+        header .grid > div { margin-bottom: 0.75rem; }
+        .avatar { width: 110px; height: 110px; }
+      }
     </style>
   </head>
+
   <body>
-    <nav class="container">
-      <ul>
-        <li><strong>Mon site</strong></li>
+    <nav role="navigation" aria-label="Menu principal">
+      <ul class="site-title">
+        <li>Mon site</li>
       </ul>
       <ul>
-        <li><a href="/index.html">Accueil</a></li>
-        <li><a href="/about/">À propos</a></li>
-        <li><a href="/contributions/">Contributions</a></li>
-        <li><a href="/formations/">Mes formations</a></li>
-        <li><a href="/contact/">Me contacter</a></li>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../contributions/">Contributions</a></li>
+        <li><a href="../formations/">Tutoriels et formations</a></li>
+        <li><a href="../contact/">Me contacter</a></li>
       </ul>
     </nav>
+
+    <header class="hero container">
+      <div class="grid">
+        <div>
+          <h1>Me contacter</h1>
+          <p>N'hésitez pas à me joindre pour des questions en lien avec les données de recherche, les ressources éducatives libres, des demandes d'accompagnement ou simplement pour échanger autour d'un projet.</p>
+          <p>
+            <a role="button" class="secondary" href="../index.html">Retour à l'accueil</a>
+          </p>
+        </div>
+        <div style="text-align:right">
+          <img src="../assets/img/photo.jpg" alt="Photo de profil" class="avatar">
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+<article>
+  <h2>Coordonnees</h2>
+
+  <p><strong>Courriel :</strong><br>
+    <a href="mailto:marie-helene.vezina@umontreal.ca">marie-helene.vezina@umontreal.ca</a>
+  </p>
+
+  <p>
+
+    <strong>Teams :</strong><br>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/microsoftteams.svg" 
+         width="18" style="vertical-align:middle; margin-right:6px;"><a href="https://teams.microsoft.com/l/chat/0/0?users=marie-helene.vezina@umontreal.ca" 
+       target="_blank" rel="noopener">Ouvrir la conversation</a>
+  </p>
+
+  <p>
     
-<main class="container">
-  <h1>Me contacter</h1>
-  <p>Vous pouvez me joindre par courriel ou via les réseaux professionnels.</p>
-  <ul>
-    <li>Courriel: <a href="mailto:votre.adresse@example.org">marie-helene.vezina@umontreal.ca</a></li>
-   <!-- <li>LinkedIn: <a href="#">@votre-profil</a></li> -->
-  </ul>
-</main>
+    <strong>GitHub :</strong><br>
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v8/icons/github.svg" 
+         width="18" style="vertical-align:middle; margin-right:6px;"><a href="https://github.com/mhvezina" target="_blank" rel="noopener">github.com/mhvezina</a>
+  </p>
+
+
+<p><strong>ORCID :</strong><br> 
+  <a href="https://orcid.org/0000-0002-1678-6517" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+
+ <img 
+      src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" 
+      alt="ORCID iD icon" 
+      width="18" 
+      height="18"
+    />
+    https://orcid.org/0000-0002-1678-6517
+  </a>
+</p>
+
+
+
+</article>
+
+
+<article>
+  <h2>Me joindre rapidement</h2>
+  <p>Vous pouvez m'écrire par courriel ou balayer le code ci-dessous pour ouvrir votre application de messagerie :</p>
+
+  <div style="margin:1rem 0;">
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=mailto:marie-helene.vezina@umontreal.ca"
+      alt="QR code vers courriel"
+      style="border-radius:6px;"
+    />
+  </div>
+
+
+</article>
+    </main>
 
     <footer class="container">
-      <small><a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina</small>
+      <small>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> — Marie-Hélène Vézina
+      </small>
+      <small>
+        Le contenu de ce site est publié à titre personnel et n'engage que son auteure.
+      </small>
     </footer>
   </body>
 </html>
